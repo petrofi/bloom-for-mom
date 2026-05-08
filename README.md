@@ -1,132 +1,148 @@
-# BloomForMom
+<div align="center">
+  <h1>BloomForMom</h1>
+  <p><strong>A beautifully crafted, zero-dependency interactive web experience for Mother's Day.</strong></p>
 
-**Tek tıkla açan dijital çiçek sürprizi — Anneler Günü'ne özel.**
+  [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
+  [![React](https://img.shields.io/badge/React-19.0.0-61dafb.svg?logo=react)](https://react.dev/)
+  [![Vite](https://img.shields.io/badge/Vite-6.4.2-646cff.svg?logo=vite)](https://vitejs.dev/)
+  [![TypeScript](https://img.shields.io/badge/TypeScript-5.7.2-3178c6.svg?logo=typescript)](https://www.typescriptlang.org/)
+  
+  <br />
+  <img src="./public/preview.png" alt="BloomForMom Preview" width="600" />
+</div>
 
-Annen için kişisel bir mesaj yaz, çiçek temanı seç, oluşan linki paylaş. Link açıldığında animasyonlu bir çiçek açılır, mesajın görünür ve yumuşak bir melodi çalar.
+## 📖 Overview
 
-Sıfır backend. Sıfır veritabanı. Tamamen tarayıcıda çalışır.
+**BloomForMom** is an open-source, purely frontend web application designed to create personalized, interactive "digital flower" surprises. 
 
----
-
-## Özellikler
-
-- 4 farklı çiçek teması (Pembe Bahçe, Lavanta Rüyası, Güneşli Papatya, Gece Yıldızları)
-- CSS tabanlı çiçek açılış animasyonu
-- Kişisel mesaj ve gönderen adı
-- Web Audio API ile yumuşak melodi (harici dosya yok)
-- Paylaşılabilir link (URL query parametreleri)
-- Mobil uyumlu, responsive tasarım
-- Klavye erişilebilirliği ve `prefers-reduced-motion` desteği
-- Minimum bağımlılık: sadece React + Vite
+Built with modern React and Vite, the project relies entirely on **CSS Keyframes** for smooth 60fps animations and the native **Web Audio API** for synthesized melodies, completely eliminating the need for external asset dependencies, backend servers, or databases. State is managed deterministically via URL query parameters, allowing for seamless sharing and instant deployment on edge networks.
 
 ---
 
-## Kurulum
+## ✨ Technical Highlights
 
-```bash
-git clone https://github.com/kullaniciadi/bloom-for-mom.git
-cd bloom-for-mom
-npm install
-npm run dev
-```
-
-Tarayıcıda `http://localhost:5173` adresini açın.
-
-## Build
-
-```bash
-npm run build
-npm run preview
-```
+* **Zero Backend / Stateless Architecture:** All personalization data (names, themes, messages) is serialized and safely encoded into the URL parameters.
+* **Algorithmic Animations:** Flower blooming mechanics calculate petal angles dynamically. Particle systems (petals, hearts) are seeded deterministically to ensure consistent rendering without React state thrashing.
+* **Native Web Audio API:** Generates a soft, comforting ambient melody using `AudioContext` oscillators, avoiding heavy `.mp3` file loading and bypassing browser autoplay restrictions elegantly through user interaction.
+* **Performance Focused:** Built with pure CSS animations utilizing hardware-accelerated properties (`transform`, `opacity`). Supports `prefers-reduced-motion` for accessibility.
+* **Modern Tooling:** React 19, Strict TypeScript, and Vite for lightning-fast HMR and optimized production builds.
 
 ---
 
-## Kullanım
+## 🚀 Quick Start
 
-1. Gönderen adını ve özel mesajını yaz
-2. Çiçek temasını seç
-3. "Sürprizi Oluştur" butonuna tıkla
-4. Oluşan linki kopyala ve paylaş
+To get a local copy up and running, follow these simple steps.
 
+### Prerequisites
 
-## Deploy
+* Node.js (v18.0.0 or higher recommended)
+* npm or yarn
 
-Projeyi internete deploy etmeden linkler sadece yerel bilgisayarınızda çalışır. Ücretsiz deploy seçenekleri:
+### Installation
 
-### Vercel
+1. Clone the repository
+   ```bash
+   git clone https://github.com/yourusername/bloom-for-mom.git
+   ```
+2. Navigate into the directory
+   ```bash
+   cd bloom-for-mom
+   ```
+3. Install NPM packages
+   ```bash
+   npm install
+   ```
+4. Start the development server
+   ```bash
+   npm run dev
+   ```
 
-1. GitHub reposunu [vercel.com/new](https://vercel.com/new) adresinden bağlayın
-2. Framework: Vite
-3. Deploy otomatik başlar
+The application will be available at `http://localhost:5173`.
+
+---
+
+## 🚢 Deployment
+
+Since this project is completely stateless and static, it can be deployed to any static hosting provider in seconds.
+
+### Vercel (Recommended)
+1. Push your code to GitHub.
+2. Import the project in Vercel.
+3. Vercel will automatically detect **Vite** and configure the build settings (`npm run build`, output: `dist`).
 
 ### Netlify
-
-1. [app.netlify.com](https://app.netlify.com/start) adresinden GitHub reposunu bağlayın
-2. Build komutu: `npm run build`
+1. Connect your GitHub repository to Netlify.
+2. Build command: `npm run build`
 3. Publish directory: `dist`
 
 ### GitHub Pages
-
-1. `vite.config.ts` içinde `base` değerini güncelleyin:
-   ```ts
-   base: '/bloom-for-mom/'
-   ```
-2. `npm run build` çalıştırın
-3. `dist` klasörünü GitHub Pages'a deploy edin
-
-> **Not:** SPA routing için deploy platformuna göre rewrite kuralı eklemeniz gerekebilir.
+Update `vite.config.ts` to include your repository name as the base path:
+```ts
+export default defineConfig({
+  plugins: [react()],
+  base: '/bloom-for-mom/', 
+});
+```
+Then build and push the `dist` folder to your `gh-pages` branch.
 
 ---
 
-### Tema ekleme
+## 🛠️ Architecture & Structure
 
-`src/utils/themes.ts` dosyasına yeni tema ekleyin:
+```text
+src/
+├── components/          # Reusable UI components
+│   ├── FlowerBloom/     # Core SVG/CSS animation logic
+│   ├── PetalField/      # Background particle engine
+│   └── ShareCard/       # URL generation and clipboard API
+├── routes/              # Application views
+│   ├── BuilderPage/     # Configuration form & preview
+│   └── SurprisePage/    # The interactive reveal experience
+├── styles/              # Global CSS and Keyframes
+├── utils/               
+│   ├── audio.ts         # Synthesized Web Audio engine
+│   ├── themes.ts        # CSS Variable injection and theme definitions
+│   └── url.ts           # Search parameter serialization
+```
+
+---
+
+## 🎨 Customization
+
+### Adding a Custom Theme
+Themes are defined as dictionaries in `src/utils/themes.ts`. You can easily add a new one:
 
 ```typescript
 ocean: {
   id: 'ocean',
-  name: 'Okyanus Mavisi',
+  name: 'Ocean Breeze',
   primary: '#4a90d9',
   secondary: '#d4e6f9',
   background: '#f5f9ff',
   accent: '#6bc5a0',
   emoji: '🌊',
-},
+}
 ```
 
-### Animasyonlar
+---
 
-- Çiçek yaprak sayısı: `FlowerBloom` componentinin `petalCount` prop'u
-- Petal yoğunluğu: `PetalField` componentinin `intensity` prop'u (1-5)
-- Keyframe süreleri: `src/styles/animations.css`
-- Melodi notaları: `src/utils/audio.ts` içindeki `notes` dizisi
+## 🤝 Contributing
+
+Contributions are what make the open source community such an amazing place to learn, inspire, and create. Any contributions you make are **greatly appreciated**.
+
+1. Fork the Project
+2. Create your Feature Branch (`git checkout -b feature/AmazingFeature`)
+3. Commit your Changes (`git commit -m 'Add some AmazingFeature'`)
+4. Push to the Branch (`git push origin feature/AmazingFeature`)
+5. Open a Pull Request
 
 ---
 
-## Katkıda Bulunma
+## 📄 License
 
-1. Fork edin
-2. Branch oluşturun: `git checkout -b feature/yeni-ozellik`
-3. Commit edin: `git commit -m 'feat: yeni özellik'`
-4. Push edin: `git push origin feature/yeni-ozellik`
-5. Pull Request açın
+Distributed under the MIT License. See `LICENSE` for more information.
 
----
-
-## Teknolojiler
-
-- React 19
-- Vite
-- TypeScript
-- CSS (vanilla)
-- Web Audio API
-
----
-
-## Lisans
-
-MIT — Detaylar için [LICENSE](LICENSE) dosyasına bakın.
-
----
-
-*Küçük bir kod, büyük bir mutluluk.*
+<div align="center">
+  <br />
+  <p><i>Crafted with ❤️ and Code.</i></p>
+</div>
