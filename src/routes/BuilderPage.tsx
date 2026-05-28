@@ -3,7 +3,7 @@ import ThemeSelector from '../components/ThemeSelector';
 import ShareCard from '../components/ShareCard';
 import FlowerBloom from '../components/FlowerBloom';
 import { getTheme, applyThemeToDocument } from '../utils/themes';
-import type { SurpriseParams } from '../utils/url';
+import { buildSurpriseUrl, type SurpriseParams } from '../utils/url';
 
 /* ─── BuilderPage: Form to create a personalized surprise ─── */
 
@@ -47,7 +47,15 @@ const BuilderPage: React.FC = () => {
       music: String(params.music),
       intensity: String(params.intensity),
     });
-    window.open(`${window.location.pathname}surprise?${query.toString()}`, '_blank');
+    window.open(
+      buildSurpriseUrl({
+        ...params,
+        from: query.get('from') || params.from,
+        message: query.get('message') || params.message,
+      }),
+      '_blank',
+      'noopener,noreferrer',
+    );
   };
 
   return (

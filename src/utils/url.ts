@@ -16,6 +16,17 @@ const DEFAULTS: SurpriseParams = {
   intensity: 3,
 };
 
+function clampIntensity(value: string | null): number {
+  const parsed = Number(value);
+  if (!Number.isFinite(parsed)) return DEFAULTS.intensity;
+  return Math.min(5, Math.max(1, Math.round(parsed)));
+}
+
+function getBasePath(): string {
+  const withoutSurprise = window.location.pathname.replace(/\/surprise\/?$/, '');
+  return withoutSurprise.replace(/\/$/, '');
+}
+
 /**
  * Parses URL search params into a SurpriseParams object.
  * Falls back to defaults for missing values.
@@ -27,7 +38,7 @@ export function parseSurpriseParams(search: string): SurpriseParams {
     theme: params.get('theme') || DEFAULTS.theme,
     message: params.get('message') || DEFAULTS.message,
     music: params.get('music') !== 'false',
-    intensity: Number(params.get('intensity')) || DEFAULTS.intensity,
+    intensity: clampIntensity(params.get('intensity')),
   };
 }
 
@@ -35,7 +46,7 @@ export function parseSurpriseParams(search: string): SurpriseParams {
  * Builds a shareable surprise URL from the given params.
  */
 export function buildSurpriseUrl(params: SurpriseParams): string {
-  const base = window.location.origin + window.location.pathname.replace(/\/$/, '');
+  const base = window.location.origin + getBasePath();
   const query = new URLSearchParams({
     from: params.from,
     theme: params.theme,
