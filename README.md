@@ -6,7 +6,7 @@
   [![React](https://img.shields.io/badge/React-19.0.0-61dafb.svg?logo=react)](https://react.dev/)
   [![Vite](https://img.shields.io/badge/Vite-6.4.2-646cff.svg?logo=vite)](https://vitejs.dev/)
   [![TypeScript](https://img.shields.io/badge/TypeScript-5.7.2-3178c6.svg?logo=typescript)](https://www.typescriptlang.org/)
-  
+  [![Made with Love](https://img.shields.io/badge/Made_with-%E2%9D%A4%EF%B8%8F-red.svg)](#)  
   <br />
   <img src="./public/preview.png" alt="BloomForMom Preview" width="600" />
 </div>
